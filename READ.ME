@@ -1,30 +1,44 @@
-Passo 1: Geração dos estados computacionais
-O código desenvolvido tem como objetivo gerar todos os estados computacionais possíveis para um
-determinado valor de N, considerando quatro componentes: T, CPU, D1 e D2. Primeiro, a função
-gerar_estados(N) cria uma lista vazia para armazenar os estados. Em seguida, utiliza três 
-estruturas de repetição for para percorrer as diferentes quantidades possíveis de cada componente,
-sempre respeitando a condição de que a soma dos quatro valores seja igual a N. O valor de D2 é 
-calculado automaticamente a partir dos valores anteriores, garantindo que essa condição seja cumprida.
-Cada combinação encontrada é organizada em uma lista no formato [T, CPU, D1, D2] e adicionada à lista
-geral de estados. Por fim, o programa recebe N do usuário, executa a função, imprime todos os 
-estados encontrados e mostra a quantidade total de estados possíveis.
+# Projeto LADESC - Matriz de transição de estados
 
-Passo 2: Validação da matriz de roteamento
-Foi criada a função validar_matriz_roteamento(matriz), responsável por verificar se a matriz de roteamento 
-está corretamente definida. Para isso, verifica se a matriz não está vazia, se possui a mesma quantidade de 
-linhas e colunas, se não apresenta probabilidades negativas e se a soma das probabilidades de cada linha é igual a 1, 
-considerando uma pequena margem de tolerância para diferenças numéricas.
+Este projeto representa um sistema com quatro partes: terminais, CPU, disco 1
+e disco 2. As consultas podem continuar onde estão ou seguir para outra parte
+do sistema, de acordo com as probabilidades da matriz `R`.
 
-Passo 3: Identificação dos destinos possíveis
-A função destinos_possiveis(estacao, matriz_roteamento) percorre a linha correspondente à estação na matriz de 
-roteamento e identifica quais destinos possuem probabilidade maior que zero. Dessa forma, permite reconhecer para 
-quais estações uma consulta pode ser encaminhada, desconsiderando os destinos cuja probabilidade de transição é nula.
+O objetivo é criar a matriz `P`. Nela, cada linha mostra as chances de o
+sistema sair de um estado e chegar em cada um dos outros estados após um
+intervalo de tempo.
 
-Passo 4: Localização dos estados e preparação da matriz de transição
+## Como executar
 
-Foram desenvolvidas duas funções auxiliares para preparar a construção da matriz de transição P. 
-A função indice_do_estado(estado_procurado, estados) procura um estado específico na lista de estados possíveis e retorna
-sua posição, permitindo identificar sua localização na futura matriz. Caso o estado não seja encontrado, retorna -1. 
-Já a função criar_matriz_vazia(tamanho) cria uma matriz quadrada preenchida com zeros, utilizando a quantidade de 
-estados possíveis para definir suas dimensões. Essa matriz será utilizada posteriormente para armazenar as 
-probabilidades de transição entre os estados computacionais.
+No terminal, dentro da pasta do projeto, execute:
+
+```bash
+python3 main.py
+```
+
+Depois informe a quantidade de transações. O enunciado pede os testes com
+`2`, `3`, `4` e `5` transações.
+
+## O que o programa faz
+
+1. Gera todos os estados possíveis. Um estado tem o formato `[T, CPU, D1, D2]`.
+2. Considera que os terminais atendem todas as suas consultas ao mesmo tempo.
+3. Considera que CPU, D1 e D2 atendem somente uma consulta por intervalo.
+4. Calcula todos os próximos estados possíveis e as probabilidades de cada um.
+5. Monta e mostra a matriz de transição `P`.
+6. Confere se cada linha da matriz soma 1. Isso confirma que as probabilidades
+   daquela linha estão completas.
+
+## Exemplo de estado
+
+O estado `[2, 1, 0, 0]` significa que existem duas consultas nos terminais,
+uma na CPU e nenhuma nos discos.
+
+Ao final de um intervalo, as consultas dos terminais podem continuar nos
+terminais ou ir para a CPU. A consulta da CPU pode continuar nela, seguir para
+D1 ou seguir para D2. As probabilidades dessas escolhas vêm da matriz `R`.
+
+## Arquivo principal
+
+Toda a solução está no arquivo `main.py`. Ela usa somente listas e recursos
+básicos do Python, sem instalar bibliotecas.
