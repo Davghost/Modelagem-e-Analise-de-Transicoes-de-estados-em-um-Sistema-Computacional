@@ -107,27 +107,27 @@ def distribuicoes_de_destino(quantidade, probabilidades):
     distribuicao_atual = [0, 0, 0, 0]
 
     def montar(destino, restantes):
-        if destino == len(probabilidades) - 1:
-            if probabilidades[destino] == 0 and restantes > 0:
+        if destino == len(probabilidades) - 1: #Já chegamos ao último destino? Se sim, todas as consultas restantes precisam ir para ele.
+            if probabilidades[destino] == 0 and restantes > 0: #Verifica se o destino tem probabilidade zero e ainda sobraram consultas. Ai encerra a tentativa
                 return
 
-            distribuicao_atual[destino] = restantes
-            probabilidade = fatorial(quantidade)
+            distribuicao_atual[destino] = restantes #chegou ao últmo destino e não tem probabilidade 0, todas que sobraram  vão pra ele
+            probabilidade = fatorial(quantidade) #começa o calculo da probabilidade da distribuição atual
 
-            for indice in range(len(probabilidades)):
-                parte = distribuicao_atual[indice]
-                probabilidade *= probabilidades[indice] ** parte
-                probabilidade /= fatorial(parte)
+            for indice in range(len(probabilidades)): #percorre os 4 destinos
+                parte = distribuicao_atual[indice] #Descobre quantas consultas foram para o destino atual
+                probabilidade *= probabilidades[indice] ** parte #Multiplica a probabilidade pela chance do destino elevada à quantidade de consultas que foram para ele.
+                probabilidade /= fatorial(parte) #Multiplica a probabilidade pela chance do destino elevada à quantidade de consultas que foram para ele.
 
-            resultados.append([distribuicao_atual[:], probabilidade])
+            resultados.append([distribuicao_atual[:], probabilidade]) #guarda o resultado encontrado criando uma cópia da lista
             return
 
-        for parte in range(restantes + 1):
-            if probabilidades[destino] == 0 and parte > 0:
+        for parte in range(restantes + 1): #testa quantas consultas podem ir para o destino atual
+            if probabilidades[destino] == 0 and parte > 0: #Verifica se estamos tentando colocar consultas em um destino que tem probabilidade zero
                 continue
 
-            distribuicao_atual[destino] = parte
-            montar(destino + 1, restantes - parte)
+            distribuicao_atual[destino] = parte #Registra quantas consultas vão para o destino atual
+            montar(destino + 1, restantes - parte) #A função chama a si mesma para continuar a distribuição.
 
     montar(0, quantidade)
     return resultados
